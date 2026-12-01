@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0d0e12;
+  --surface: #15171e;
+  --surface-elevated: #1b1e28;
+  --border-subtle: #232632;
+  --accent-primary: #7c83ff;
+  --accent-emerald: #10b981;
+  --foreground: #ffffff;
+  --foreground-muted: #9ca3af;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border-subtle: var(--border-subtle);
+  --color-accent: var(--accent-primary);
+  --color-emerald-accent: var(--accent-emerald);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--foreground-muted);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: #0d0e12;
+  color: #ffffff;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Soft left-edge fade for HabitKit-style heatmaps */
+.heatmap-fade-left {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 14%, black 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 14%, black 100%);
+}
+
+/* Subtle custom scrollbar for 365-day scrollable heatmap */
+.scrollbar-subtle::-webkit-scrollbar {
+  height: 6px;
+}
+
+.scrollbar-subtle::-webkit-scrollbar-track {
+  background: #15171e;
+  border-radius: 9999px;
+}
+
+.scrollbar-subtle::-webkit-scrollbar-thumb {
+  background: #232632;
+  border-radius: 9999px;
+}
+
+.scrollbar-subtle::-webkit-scrollbar-thumb:hover {
+  background: #34384a;
+}
