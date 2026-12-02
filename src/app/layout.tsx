@@ -19,6 +19,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.daymark-habittracker.online"),
   title: "Daymark — Build Habits That Actually Stick | Privacy-First Habit Tracker",
   description:
     "Zero sign-up required. Instant 1-tap check-ins, 365-day visual heatmaps, focus timer, routines, goals, and private Google Drive backups.",
@@ -36,6 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
+    url: "https://www.daymark-habittracker.online",
     title: "Daymark — Build Habits That Actually Stick",
     description:
       "Turn daily actions into visual streaks you refuse to break. Zero sign-up required, 365-day heatmaps, focus timer, routines, goals, and private Google Drive backups.",
