@@ -74,7 +74,8 @@ export default function TermsOfServicePage() {
                   managed directly through your Google Play or Apple App Store
                   account. Subscriptions automatically renew unless canceled at
                   least 24 hours before the end of the current billing period
-                  via your store account settings.
+                  via your store account settings. Refund requests are governed
+                  by Google Play or Apple App Store refund policies.
                 </p>
               </section>
 
@@ -111,6 +112,23 @@ export default function TermsOfServicePage() {
                   We may update these Terms of Service from time to time.
                   Continued use of Daymark after updates constitutes acceptance
                   of the revised terms.
+                </p>
+              </section>
+
+              <section>
+                <h2 className="text-lg font-semibold text-white">
+                  7. Contact Us
+                </h2>
+                <p className="mt-2">
+                  If you have any questions about these Terms of Service, please
+                  contact us at{" "}
+                  <a
+                    href="mailto:support.shrey@gmail.com"
+                    className="font-medium text-[#7C83FF] underline underline-offset-2 hover:text-white"
+                  >
+                    support.shrey@gmail.com
+                  </a>
+                  .
                 </p>
               </section>
             </div>
