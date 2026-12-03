@@ -68,7 +68,7 @@ export default function PrivacyPolicyPage() {
 
               <section>
                 <h2 className="text-lg font-semibold text-white">
-                  3. Optional Google Drive Daily Backup
+                  3. Optional Google Drive Daily Backup &amp; Limited Use
                 </h2>
                 <p className="mt-2">
                   If you choose to enable Google Drive Backup, Daymark requests
@@ -79,11 +79,37 @@ export default function PrivacyPolicyPage() {
                   in your Google Drive. You can disable backup or revoke access
                   anytime in your Google Account settings.
                 </p>
+                <p className="mt-2">
+                  Daymark&apos;s use and transfer of information received from
+                  Google APIs adheres to the{" "}
+                  <a
+                    href="https://developers.google.com/terms/api-services-user-data-policy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#7C83FF] underline underline-offset-2 hover:text-white"
+                  >
+                    Google API Services User Data Policy
+                  </a>
+                  , including the Limited Use requirements.
+                </p>
               </section>
 
               <section>
                 <h2 className="text-lg font-semibold text-white">
-                  4. Manual Export &amp; Data Deletion
+                  4. Device Permissions &amp; Notifications
+                </h2>
+                <p className="mt-2">
+                  Daymark may request notification and alarm/reminder
+                  permissions solely to deliver on-device habit reminders,
+                  routine alerts, and focus timer notifications. These
+                  permissions are processed locally on your device and are not
+                  used for tracking.
+                </p>
+              </section>
+
+              <section>
+                <h2 className="text-lg font-semibold text-white">
+                  5. Manual Export &amp; Data Deletion
                 </h2>
                 <p className="mt-2">
                   You can export your complete data anytime in JSON or CSV
@@ -91,13 +117,14 @@ export default function PrivacyPolicyPage() {
                   device (and optionally in your private Google Drive{" "}
                   <code className="font-mono text-white/80">appDataFolder</code>),
                   uninstalling the app or clearing app storage permanently
-                  removes local data.
+                  removes local data. To delete cloud backups, revoke Daymark&apos;s
+                  access or clear app data in your Google Drive settings.
                 </p>
               </section>
 
               <section>
                 <h2 className="text-lg font-semibold text-white">
-                  5. Subscriptions &amp; Payments
+                  6. Subscriptions &amp; Payments
                 </h2>
                 <p className="mt-2">
                   Daymark Pro purchases (Monthly, Annual, or Lifetime) are
@@ -109,12 +136,40 @@ export default function PrivacyPolicyPage() {
 
               <section>
                 <h2 className="text-lg font-semibold text-white">
-                  6. Updates to This Policy
+                  7. Children&apos;s Privacy
+                </h2>
+                <p className="mt-2">
+                  Daymark is not directed to children under the age of 13, and
+                  we do not knowingly collect personal information from
+                  children.
+                </p>
+              </section>
+
+              <section>
+                <h2 className="text-lg font-semibold text-white">
+                  8. Updates to This Policy
                 </h2>
                 <p className="mt-2">
                   We may update this Privacy Policy as Daymark evolves. Any
                   changes will be reflected on this page with an updated
                   effective date.
+                </p>
+              </section>
+
+              <section>
+                <h2 className="text-lg font-semibold text-white">
+                  9. Contact Us
+                </h2>
+                <p className="mt-2">
+                  If you have any questions about this Privacy Policy or your
+                  data, please contact us at{" "}
+                  <a
+                    href="mailto:support.shrey@gmail.com"
+                    className="font-medium text-[#7C83FF] underline underline-offset-2 hover:text-white"
+                  >
+                    support.shrey@gmail.com
+                  </a>
+                  .
                 </p>
               </section>
             </div>
