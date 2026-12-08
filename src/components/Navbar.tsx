@@ -7,6 +7,7 @@ import { DaymarkLogo } from "./DaymarkLogo";
 
 const NAV_LINKS = [
   { label: "Features", href: "/#features" },
+  { label: "Beta Test", href: "/#beta-program" },
   { label: "Compare", href: "/#compare" },
   { label: "Pricing", href: "/#pricing" },
   { label: "FAQ", href: "/#faq" },
