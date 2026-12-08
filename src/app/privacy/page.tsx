@@ -60,15 +60,29 @@ export default function PrivacyPolicyPage() {
                 </h2>
                 <p className="mt-2">
                   Daymark does not run third-party advertising SDKs, sell your
-                  information, or upload your habit history to any Daymark-owned
-                  servers. We have no access to your personal habit logs or
-                  daily reflections.
+                  information, or upload your personal habit titles, notes, or
+                  journal entries to any Daymark-owned servers. We have no access
+                  to your personal habit content or daily reflections.
                 </p>
               </section>
 
               <section>
                 <h2 className="text-lg font-semibold text-white">
-                  3. Optional Google Drive Daily Backup &amp; Limited Use
+                  3. Anonymous App Usage Analytics
+                </h2>
+                <p className="mt-2">
+                  To understand app performance and improve Daymark, the app
+                  records anonymous usage events (such as app opens, session
+                  duration, and anonymized habit check-in counts) linked only to
+                  a random device identifier. We never collect or upload your
+                  habit names, descriptions, journal notes, or personal
+                  identity.
+                </p>
+              </section>
+
+              <section>
+                <h2 className="text-lg font-semibold text-white">
+                  4. Optional Google Drive Daily Backup &amp; Limited Use
                 </h2>
                 <p className="mt-2">
                   If you choose to enable Google Drive Backup, Daymark requests
@@ -96,7 +110,7 @@ export default function PrivacyPolicyPage() {
 
               <section>
                 <h2 className="text-lg font-semibold text-white">
-                  4. Device Permissions &amp; Notifications
+                  5. Device Permissions &amp; Notifications
                 </h2>
                 <p className="mt-2">
                   Daymark may request notification and alarm/reminder
@@ -109,7 +123,7 @@ export default function PrivacyPolicyPage() {
 
               <section>
                 <h2 className="text-lg font-semibold text-white">
-                  5. Manual Export &amp; Data Deletion
+                  6. Manual Export &amp; Data Deletion
                 </h2>
                 <p className="mt-2">
                   You can export your complete data anytime in JSON or CSV
@@ -124,7 +138,7 @@ export default function PrivacyPolicyPage() {
 
               <section>
                 <h2 className="text-lg font-semibold text-white">
-                  6. Subscriptions &amp; Payments
+                  7. Subscriptions &amp; Payments
                 </h2>
                 <p className="mt-2">
                   Daymark Pro purchases (Monthly, Annual, or Lifetime) are
@@ -136,7 +150,7 @@ export default function PrivacyPolicyPage() {
 
               <section>
                 <h2 className="text-lg font-semibold text-white">
-                  7. Children&apos;s Privacy
+                  8. Children&apos;s Privacy
                 </h2>
                 <p className="mt-2">
                   Daymark is not directed to children under the age of 13, and
@@ -147,7 +161,7 @@ export default function PrivacyPolicyPage() {
 
               <section>
                 <h2 className="text-lg font-semibold text-white">
-                  8. Updates to This Policy
+                  9. Updates to This Policy
                 </h2>
                 <p className="mt-2">
                   We may update this Privacy Policy as Daymark evolves. Any
@@ -158,7 +172,7 @@ export default function PrivacyPolicyPage() {
 
               <section>
                 <h2 className="text-lg font-semibold text-white">
-                  9. Contact Us
+                  10. Contact Us
                 </h2>
                 <p className="mt-2">
                   If you have any questions about this Privacy Policy or your
