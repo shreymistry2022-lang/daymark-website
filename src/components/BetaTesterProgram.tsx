@@ -110,15 +110,15 @@ export function BetaTesterProgram() {
         >
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#232632] bg-[#15171E] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#10B981]">
             <Gift className="h-3.5 w-3.5" />
-            14-Day Closed Beta · Free Lifetime Pro
+            14-Day Closed Beta · Free Lifetime Pro Subscription
           </span>
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Pre-Apply, Test for 14 Days, Keep Lifetime Pro Free.
+            Pre-Apply, Test for 14 Days, Get a Free Lifetime Pro Subscription.
           </h2>
           <p className="mt-3 text-base text-[#9CA3AF]">
             Help us polish Daymark before public launch. Complete a continuous
-            14-day test streak with genuine feedback and unlock all Daymark Pro
-            features forever ($24.99 value).
+            14-day test streak without any gap and share genuine feedback to
+            unlock a <strong className="text-white">Free Lifetime Pro Subscription of the app</strong> ($24.99 value).
           </p>
         </motion.div>
 
@@ -338,7 +338,11 @@ export function BetaTesterProgram() {
                     </strong>{" "}
                     and submit{" "}
                     <strong className="text-white">genuine feedback</strong> to
-                    earn Lifetime Pro.
+                    earn a{" "}
+                    <strong className="text-[#10B981]">
+                      Free Lifetime Pro Subscription of the app
+                    </strong>
+                    .
                   </span>
                 </label>
 
