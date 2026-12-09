@@ -70,13 +70,28 @@ export async function POST(request: Request) {
     };
 
     // Optional webhook forwarding (e.g. Google Apps Script, Formspree, or Discord)
-    const webhookUrl = process.env.BETA_WEBHOOK_URL;
+    const webhookUrl = process.env.BETA_WEBHOOK_URL?.trim();
     if (webhookUrl) {
-      await fetch(webhookUrl, {
+      const webhookRes = await fetch(webhookUrl, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(submission),
+        redirect: "follow",
       });
+
+      if (!webhookRes.ok) {
+        const errText = await webhookRes.text().catch(() => "");
+        console.error(
+          `[Daymark Beta Webhook Error] status=${webhookRes.status} body=${errText.slice(0, 300)}`
+        );
+        return NextResponse.json(
+          {
+            error:
+              "Could not save your application right now. Please email support.shrey@gmail.com directly.",
+          },
+          { status: 502 }
+        );
+      }
     } else {
       console.info("[Daymark Beta Application]", JSON.stringify(submission));
     }
