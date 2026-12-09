@@ -76,18 +76,47 @@ export async function POST(request: Request) {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(submission),
-        redirect: "follow",
+        redirect: "manual",
       });
 
-      if (!webhookRes.ok) {
+      // Google Apps Script executes doPost and responds with 302 -> script.googleusercontent.com
+      if (webhookRes.status >= 300 && webhookRes.status < 400) {
+        const location = webhookRes.headers.get("location") ?? "";
+        if (location.includes("accounts.google.com")) {
+          console.error(
+            "[Daymark Beta Webhook Error] Apps Script redirected to Google login (set 'Who has access' to 'Anyone')."
+          );
+          return NextResponse.json(
+            {
+              error:
+                "Webhook requires public access (Apps Script 'Who has access' must be set to 'Anyone').",
+            },
+            { status: 502 }
+          );
+        }
+        if (location) {
+          const followRes = await fetch(location, { method: "GET" });
+          if (!followRes.ok) {
+            console.error(
+              `[Daymark Beta Webhook Redirect Error] status=${followRes.status}`
+            );
+            return NextResponse.json(
+              {
+                error:
+                  "Could not save your application right now. Please email support.shrey@gmail.com directly.",
+              },
+              { status: 502 }
+            );
+          }
+        }
+      } else if (!webhookRes.ok) {
         const errText = await webhookRes.text().catch(() => "");
         console.error(
           `[Daymark Beta Webhook Error] status=${webhookRes.status} body=${errText.slice(0, 300)}`
         );
         return NextResponse.json(
           {
-            error:
-              "Could not save your application right now. Please email support.shrey@gmail.com directly.",
+            error: `Could not save your application right now (HTTP ${webhookRes.status}). Please email support.shrey@gmail.com directly.`,
           },
           { status: 502 }
         );
