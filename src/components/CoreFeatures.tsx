@@ -21,20 +21,17 @@ import { HeatmapGrid } from "./HeatmapGrid";
 const SCHEDULES = ["Daily", "Weekdays", "Weekends", "Custom"] as const;
 
 export function CoreFeatures() {
-  // Interactive 365-day heatmap state
   const [selectedHabitIdx, setSelectedHabitIdx] = useState(0);
   const [yearGrid, setYearGrid] = useState<number[]>(
     () => FULL_YEAR_HABITS[0].cells
   );
-  const [activeMonthIdx, setActiveMonthIdx] = useState(10); // Nov
+  const [activeMonthIdx, setActiveMonthIdx] = useState(10);
   const [activeYear, setActiveYear] = useState(2026);
 
-  // Interactive Positive/Quit + Pause Mode
   const [isPaused, setIsPaused] = useState(false);
   const [selectedSchedule, setSelectedSchedule] =
     useState<(typeof SCHEDULES)[number]>("Daily");
 
-  // Interactive 1-Tap Notification & Widget
   const [notifDone, setNotifDone] = useState(false);
   const [widgetTasks, setWidgetTasks] = useState([
     { id: "w1", label: "Morning Hydration", color: "#06B6D4", done: true },
@@ -64,7 +61,10 @@ export function CoreFeatures() {
   };
 
   return (
-    <section id="features" className="py-20 sm:py-28">
+    <section
+      id="features"
+      className="rounded-t-[36px] bg-[#23171C] py-20 text-[#FAF7F5] sm:rounded-t-[48px] sm:py-28"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Section Header */}
         <motion.div
@@ -74,13 +74,13 @@ export function CoreFeatures() {
           transition={{ duration: 0.45 }}
           className="mx-auto max-w-2xl text-center"
         >
-          <span className="inline-block rounded-full border border-[#232632] bg-[#15171E] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#7C83FF]">
+          <span className="inline-block rounded-full border border-[#432E38] bg-[#2E1F26] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#D8B4C2]">
             Core Habit Tracking
           </span>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-semibold tracking-[-0.02em] text-[#FAF7F5] sm:text-4xl">
             Everything you love about visual streak tracking — refined.
           </h2>
-          <p className="mt-3 text-base text-[#9CA3AF]">
+          <p className="mt-3 text-base text-[#CBB7BF]">
             Built for speed and clarity. Switch views in one tap, inspect your
             entire year, and check in without even opening the app.
           </p>
@@ -92,7 +92,7 @@ export function CoreFeatures() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.5 }}
-          className="mt-12 rounded-[24px] border border-[#232632] bg-[#15171E] p-6 sm:p-8"
+          className="mt-12 rounded-[28px] border border-[#432E38] bg-[#2E1F26] p-6 sm:p-8"
         >
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
@@ -100,28 +100,27 @@ export function CoreFeatures() {
                 <Calendar className="h-4 w-4" />
                 Live Interactive 365-Day Heatmap
               </div>
-              <h3 className="mt-1 text-xl font-bold text-white sm:text-2xl">
+              <h3 className="mt-1 text-xl font-semibold text-[#FAF7F5] sm:text-2xl">
                 Full-Year Scrollable Grid &amp; Swipeable Calendar
               </h3>
-              <p className="mt-1 text-sm text-[#9CA3AF]">
+              <p className="mt-1 text-sm text-[#CBB7BF]">
                 Click any square below to toggle completion. Switch habits or
                 scrub through months with the Month/Year picker.
               </p>
             </div>
 
-            {/* Month / Year Wheel Picker Preview */}
-            <div className="flex items-center gap-2 self-start rounded-2xl border border-[#232632] bg-[#0D0E12] px-3 py-2">
+            <div className="flex items-center gap-2 self-start rounded-2xl border border-[#432E38] bg-[#23171C] px-3 py-2">
               <button
                 type="button"
                 onClick={() =>
                   setActiveMonthIdx((prev) => (prev === 0 ? 11 : prev - 1))
                 }
-                className="rounded-lg p-1 text-[#9CA3AF] hover:bg-[#15171E] hover:text-white"
+                className="rounded-lg p-1 text-[#CBB7BF] hover:bg-[#2E1F26] hover:text-white"
                 aria-label="Previous month"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
-              <span className="min-w-[82px] text-center font-mono text-xs font-semibold text-white">
+              <span className="min-w-[82px] text-center font-mono text-xs font-semibold text-[#FAF7F5]">
                 {MONTH_LABELS[activeMonthIdx]} {activeYear}
               </span>
               <button
@@ -129,7 +128,7 @@ export function CoreFeatures() {
                 onClick={() =>
                   setActiveMonthIdx((prev) => (prev === 11 ? 0 : prev + 1))
                 }
-                className="rounded-lg p-1 text-[#9CA3AF] hover:bg-[#15171E] hover:text-white"
+                className="rounded-lg p-1 text-[#CBB7BF] hover:bg-[#2E1F26] hover:text-white"
                 aria-label="Next month"
               >
                 <ChevronRight className="h-4 w-4" />
@@ -137,7 +136,7 @@ export function CoreFeatures() {
               <button
                 type="button"
                 onClick={() => setActiveYear((y) => (y === 2026 ? 2025 : 2026))}
-                className="ml-1 rounded-lg border border-[#232632] bg-[#15171E] px-2 py-0.5 text-[11px] font-medium text-[#7C83FF] hover:border-[#7C83FF]/50"
+                className="ml-1 rounded-lg border border-[#432E38] bg-[#2E1F26] px-2 py-0.5 text-[11px] font-medium text-[#FAF7F5] hover:border-white/40"
               >
                 Switch Year
               </button>
@@ -153,8 +152,8 @@ export function CoreFeatures() {
                 onClick={() => handleSelectHabit(idx)}
                 className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all ${
                   selectedHabitIdx === idx
-                    ? "border-white/25 bg-[#1B1E28] text-white shadow-sm"
-                    : "border-[#232632] bg-[#0D0E12] text-[#9CA3AF] hover:text-white"
+                    ? "border-white/40 bg-[#3B2831] text-white shadow-sm"
+                    : "border-[#432E38] bg-[#23171C] text-[#CBB7BF] hover:text-white"
                 }`}
               >
                 <span
@@ -172,7 +171,7 @@ export function CoreFeatures() {
           {/* Scrollable 52-Week Heatmap */}
           <div className="scrollbar-subtle mt-5 overflow-x-auto pb-3">
             <div className="min-w-[680px]">
-              <div className="mb-2 flex justify-between px-1 text-[11px] font-medium text-[#9CA3AF]">
+              <div className="mb-2 flex justify-between px-1 text-[11px] font-medium text-[#CBB7BF]">
                 {MONTH_LABELS.map((m) => (
                   <span key={m}>{m}</span>
                 ))}
@@ -191,15 +190,17 @@ export function CoreFeatures() {
           </div>
 
           {/* Per-Day Note Pill */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#232632] bg-[#0D0E12] px-4 py-3 text-xs">
-            <div className="flex items-center gap-2.5 text-[#9CA3AF]">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#432E38] bg-[#23171C] px-4 py-3 text-xs">
+            <div className="flex items-center gap-2.5 text-[#CBB7BF]">
               <StickyNote className="h-4 w-4 text-[#F59E0B]" />
               <span>
-                <strong className="text-white">Per-Day Note ({MONTH_LABELS[activeMonthIdx]} 14):</strong>{" "}
+                <strong className="text-[#FAF7F5]">
+                  Per-Day Note ({MONTH_LABELS[activeMonthIdx]} 14):
+                </strong>{" "}
                 &ldquo;Completed right after morning coffee — zero friction.&rdquo;
               </span>
             </div>
-            <span className="text-[11px] font-medium text-[#7C83FF]">
+            <span className="text-[11px] font-medium text-[#D8B4C2]">
               Tap any tile above to preview
             </span>
           </div>
@@ -207,22 +208,22 @@ export function CoreFeatures() {
 
         {/* 3 Feature Cards Grid */}
         <div className="mt-6 grid gap-6 lg:grid-cols-3">
-          {/* Card 1: 3 Dashboard Views */}
+          {/* Card 1 */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.45 }}
-            className="flex flex-col justify-between rounded-[22px] border border-[#232632] bg-[#15171E] p-6"
+            className="flex flex-col justify-between rounded-[24px] border border-[#432E38] bg-[#2E1F26] p-6"
           >
             <div>
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#7C83FF]/15 text-[#7C83FF]">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10 text-[#FAF7F5]">
                 <LayoutGrid className="h-5 w-5" />
               </div>
-              <h3 className="mt-4 text-lg font-bold text-white">
+              <h3 className="mt-4 text-lg font-semibold text-[#FAF7F5]">
                 3 Dashboard Views
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#9CA3AF]">
+              <p className="mt-2 text-sm leading-relaxed text-[#CBB7BF]">
                 Switch effortlessly between{" "}
                 <span className="text-white">Cards</span> (with shaded 21-week
                 heatmaps), <span className="text-white">5-Day Matrix</span>, and{" "}
@@ -230,14 +231,14 @@ export function CoreFeatures() {
               </p>
             </div>
 
-            <div className="mt-6 grid grid-cols-3 gap-2 rounded-2xl border border-[#232632] bg-[#0D0E12] p-3">
-              <div className="rounded-xl border border-[#7C83FF]/40 bg-[#15171E] p-2 text-center">
+            <div className="mt-6 grid grid-cols-3 gap-2 rounded-2xl border border-[#432E38] bg-[#23171C] p-3">
+              <div className="rounded-xl border border-white/25 bg-[#2E1F26] p-2 text-center">
                 <div className="mx-auto mb-1.5 h-2 w-8 rounded bg-[#7C83FF]" />
                 <span className="text-[11px] font-semibold text-white">
                   Cards
                 </span>
               </div>
-              <div className="rounded-xl border border-[#232632] bg-[#15171E] p-2 text-center">
+              <div className="rounded-xl border border-[#432E38] bg-[#2E1F26] p-2 text-center">
                 <div className="mx-auto mb-1.5 flex justify-center gap-0.5">
                   {[1, 2, 3, 4, 5].map((n) => (
                     <span
@@ -246,11 +247,11 @@ export function CoreFeatures() {
                     />
                   ))}
                 </div>
-                <span className="text-[11px] font-semibold text-[#9CA3AF]">
+                <span className="text-[11px] font-semibold text-[#CBB7BF]">
                   5 Days
                 </span>
               </div>
-              <div className="rounded-xl border border-[#232632] bg-[#15171E] p-2 text-center">
+              <div className="rounded-xl border border-[#432E38] bg-[#2E1F26] p-2 text-center">
                 <div className="mx-auto mb-1.5 grid w-6 grid-cols-3 gap-0.5">
                   {[1, 2, 3, 4, 5, 6].map((n) => (
                     <span
@@ -259,36 +260,36 @@ export function CoreFeatures() {
                     />
                   ))}
                 </div>
-                <span className="text-[11px] font-semibold text-[#9CA3AF]">
+                <span className="text-[11px] font-semibold text-[#CBB7BF]">
                   Month
                 </span>
               </div>
             </div>
           </motion.div>
 
-          {/* Card 2: Positive & Quit Habits + Pause Mode */}
+          {/* Card 2 */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.45, delay: 0.08 }}
-            className="flex flex-col justify-between rounded-[22px] border border-[#232632] bg-[#15171E] p-6"
+            className="flex flex-col justify-between rounded-[24px] border border-[#432E38] bg-[#2E1F26] p-6"
           >
             <div>
               <div className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#F59E0B]/15 text-[#F59E0B]">
                 <ShieldAlert className="h-5 w-5" />
               </div>
-              <h3 className="mt-4 text-lg font-bold text-white">
+              <h3 className="mt-4 text-lg font-semibold text-[#FAF7F5]">
                 Positive &amp; Quit Habits + Pause Mode
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#9CA3AF]">
+              <p className="mt-2 text-sm leading-relaxed text-[#CBB7BF]">
                 Build good habits or break bad ones with flexible schedules.
                 Going on vacation or sick? Pause anytime without losing your
                 streak.
               </p>
             </div>
 
-            <div className="mt-6 space-y-3 rounded-2xl border border-[#232632] bg-[#0D0E12] p-3.5">
+            <div className="mt-6 space-y-3 rounded-2xl border border-[#432E38] bg-[#23171C] p-3.5">
               <div className="flex flex-wrap gap-1.5">
                 {SCHEDULES.map((sched) => (
                   <button
@@ -297,8 +298,8 @@ export function CoreFeatures() {
                     onClick={() => setSelectedSchedule(sched)}
                     className={`rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors ${
                       selectedSchedule === sched
-                        ? "bg-[#7C83FF] text-white"
-                        : "bg-[#15171E] text-[#9CA3AF] hover:text-white"
+                        ? "bg-[#FAF7F5] text-[#23171C]"
+                        : "bg-[#2E1F26] text-[#CBB7BF] hover:text-white"
                     }`}
                   >
                     {sched}
@@ -306,13 +307,13 @@ export function CoreFeatures() {
                 ))}
               </div>
 
-              <div className="flex items-center justify-between rounded-xl border border-[#232632] bg-[#15171E] px-3 py-2">
+              <div className="flex items-center justify-between rounded-xl border border-[#432E38] bg-[#2E1F26] px-3 py-2">
                 <div>
                   <p className="text-xs font-semibold text-white">
                     No Added Sugar{" "}
                     <span className="text-[10px] text-[#F59E0B]">(Quit)</span>
                   </p>
-                  <p className="text-[10px] text-[#9CA3AF]">
+                  <p className="text-[10px] text-[#CBB7BF]">
                     {isPaused
                       ? "Paused · Streak frozen at 19d"
                       : `Active · ${selectedSchedule}`}
@@ -341,38 +342,39 @@ export function CoreFeatures() {
             </div>
           </motion.div>
 
-          {/* Card 3: Home Screen Widget & 1-Tap Notification Complete */}
+          {/* Card 3 */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.45, delay: 0.16 }}
-            className="flex flex-col justify-between rounded-[22px] border border-[#232632] bg-[#15171E] p-6"
+            className="flex flex-col justify-between rounded-[24px] border border-[#432E38] bg-[#2E1F26] p-6"
           >
             <div>
               <div className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#10B981]/15 text-[#10B981]">
                 <Smartphone className="h-5 w-5" />
               </div>
-              <h3 className="mt-4 text-lg font-bold text-white">
+              <h3 className="mt-4 text-lg font-semibold text-[#FAF7F5]">
                 Home Screen Widget &amp; 1-Tap Notifications
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#9CA3AF]">
+              <p className="mt-2 text-sm leading-relaxed text-[#CBB7BF]">
                 Check off habits straight from your lock screen notification or
                 glance at your Today widget without opening the app.
               </p>
             </div>
 
             <div className="mt-6 space-y-2.5">
-              {/* Interactive Notification */}
-              <div className="flex items-center justify-between rounded-2xl border border-[#232632] bg-[#0D0E12] px-3 py-2.5">
+              <div className="flex items-center justify-between rounded-2xl border border-[#432E38] bg-[#23171C] px-3 py-2.5">
                 <div className="flex items-center gap-2.5">
-                  <Bell className="h-4 w-4 text-[#7C83FF]" />
+                  <Bell className="h-4 w-4 text-[#D8B4C2]" />
                   <div>
                     <p className="text-[11px] font-semibold text-white">
                       Evening Stretch
                     </p>
-                    <p className="text-[10px] text-[#9CA3AF]">
-                      {notifDone ? "Checked in via notification!" : "Reminder · 8:30 PM"}
+                    <p className="text-[10px] text-[#CBB7BF]">
+                      {notifDone
+                        ? "Checked in via notification!"
+                        : "Reminder · 8:30 PM"}
                     </p>
                   </div>
                 </div>
@@ -382,19 +384,19 @@ export function CoreFeatures() {
                   className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                     notifDone
                       ? "bg-[#10B981] text-white"
-                      : "bg-[#7C83FF]/20 text-[#7C83FF] hover:bg-[#7C83FF] hover:text-white"
+                      : "bg-white/10 text-white hover:bg-white/20"
                   }`}
                 >
                   {notifDone ? "Done ✓" : "Complete"}
                 </button>
               </div>
 
-              {/* Interactive Today Widget */}
-              <div className="rounded-2xl border border-[#232632] bg-[#0D0E12] p-3">
-                <div className="mb-2 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF]">
+              <div className="rounded-2xl border border-[#432E38] bg-[#23171C] p-3">
+                <div className="mb-2 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-[#CBB7BF]">
                   <span>Today Widget</span>
                   <span className="text-[#10B981]">
-                    {widgetTasks.filter((t) => t.done).length}/{widgetTasks.length}
+                    {widgetTasks.filter((t) => t.done).length}/
+                    {widgetTasks.length}
                   </span>
                 </div>
                 <div className="space-y-1.5">
@@ -403,12 +405,12 @@ export function CoreFeatures() {
                       key={task.id}
                       type="button"
                       onClick={() => toggleWidgetTask(task.id)}
-                      className="flex w-full items-center justify-between rounded-xl bg-[#15171E] px-2.5 py-1.5 text-left transition-colors hover:bg-[#1B1E28]"
+                      className="flex w-full items-center justify-between rounded-xl bg-[#2E1F26] px-2.5 py-1.5 text-left transition-colors hover:bg-[#3A2830]"
                     >
                       <span
                         className={`text-xs font-medium ${
                           task.done
-                            ? "text-[#9CA3AF] line-through"
+                            ? "text-[#CBB7BF] line-through"
                             : "text-white"
                         }`}
                       >
@@ -417,8 +419,10 @@ export function CoreFeatures() {
                       <span
                         className="flex h-4 w-4 items-center justify-center rounded-md border"
                         style={{
-                          backgroundColor: task.done ? task.color : "transparent",
-                          borderColor: task.done ? task.color : "#34384A",
+                          backgroundColor: task.done
+                            ? task.color
+                            : "transparent",
+                          borderColor: task.done ? task.color : "#5B414D",
                         }}
                       >
                         {task.done && <Check className="h-3 w-3 text-white" />}

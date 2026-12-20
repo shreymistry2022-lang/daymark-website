@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function DemoPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#0D0E12] text-white">
+    <div className="flex min-h-screen flex-col bg-[#F6F6F3] text-[#141413]">
       <Navbar />
       <main className="flex-1">
         <DaymarkMobileDemo />
