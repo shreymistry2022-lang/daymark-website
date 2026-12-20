@@ -43,11 +43,14 @@ export function Navbar() {
         {/* Desktop CTA */}
         <div className="hidden items-center gap-3 md:flex">
           <Link
-            href="/#download"
+            href="/#pre-register"
             className="inline-flex items-center gap-2 rounded-full bg-[#7C83FF] px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-[#7C83FF]/20 transition-all hover:bg-[#6B73FF] hover:shadow-[#7C83FF]/35 active:scale-[0.98]"
           >
             <Download className="h-4 w-4" />
-            Download App
+            <span>Download App</span>
+            <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide">
+              Coming Soon
+            </span>
           </Link>
         </div>
 
@@ -78,12 +81,15 @@ export function Navbar() {
               </Link>
             ))}
             <Link
-              href="/#download"
+              href="/#pre-register"
               onClick={() => setMobileOpen(false)}
               className="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#7C83FF] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#6B73FF]"
             >
               <Download className="h-4 w-4" />
-              Download App
+              <span>Download App</span>
+              <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide">
+                Coming Soon
+              </span>
             </Link>
           </nav>
         </div>

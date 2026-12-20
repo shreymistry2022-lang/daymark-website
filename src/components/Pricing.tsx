@@ -94,10 +94,10 @@ export function Pricing() {
                 backups and exports included from day one.
               </p>
               <a
-                href="#download"
+                href="#pre-register"
                 className="mt-5 inline-flex items-center justify-center rounded-full border border-[#232632] bg-[#0D0E12] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#7C83FF]/50 hover:bg-[#1B1E28]"
               >
-                Download Free
+                Download Free (Coming Soon)
               </a>
             </div>
 
@@ -178,7 +178,7 @@ export function Pricing() {
               </div>
 
               <a
-                href="#download"
+                href="#pre-register"
                 className={`mt-7 inline-flex w-full items-center justify-center rounded-full px-5 py-3 text-sm font-semibold transition-all active:scale-[0.98] ${
                   plan.highlighted
                     ? "bg-[#7C83FF] text-white shadow-lg shadow-[#7C83FF]/25 hover:bg-[#6B73FF]"
@@ -186,8 +186,8 @@ export function Pricing() {
                 }`}
               >
                 {plan.name === "Annual"
-                  ? "Start 7-Day Free Trial"
-                  : `Get ${plan.name}`}
+                  ? "Start 7-Day Free Trial (Coming Soon)"
+                  : `Get ${plan.name} (Coming Soon)`}
               </a>
             </motion.div>
           ))}

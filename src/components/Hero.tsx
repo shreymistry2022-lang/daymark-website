@@ -90,35 +90,37 @@ export function Hero() {
             className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row lg:justify-start"
           >
             <a
-              href="https://play.google.com/store/apps/details?id=com.daymark.habittracker.app"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#pre-register"
               className="inline-flex w-full items-center justify-center gap-3 rounded-2xl bg-[#7C83FF] px-5 py-3.5 text-left text-white shadow-lg shadow-[#7C83FF]/25 transition-all hover:bg-[#6B73FF] hover:shadow-[#7C83FF]/40 active:scale-[0.98] sm:w-auto"
             >
               <Smartphone className="h-5 w-5 shrink-0" />
               <div>
-                <div className="text-[10px] font-medium uppercase tracking-wider text-white/80">
-                  Get it on
+                <div className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-wider text-white/80">
+                  <span>Google Play</span>
+                  <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[9px] font-semibold text-white">
+                    Coming Soon
+                  </span>
                 </div>
                 <div className="text-sm font-semibold leading-tight">
-                  Google Play
+                  Pre-Register (50% Off)
                 </div>
               </div>
             </a>
 
             <a
-              href="https://apps.apple.com/search?term=Daymark+Habit+Tracker"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#pre-register"
               className="inline-flex w-full items-center justify-center gap-3 rounded-2xl border border-[#232632] bg-[#15171E] px-5 py-3.5 text-left text-white transition-all hover:border-[#7C83FF]/50 hover:bg-[#1B1E28] active:scale-[0.98] sm:w-auto"
             >
               <Sparkles className="h-5 w-5 shrink-0 text-[#7C83FF]" />
               <div>
-                <div className="text-[10px] font-medium uppercase tracking-wider text-[#9CA3AF]">
-                  Download on the
+                <div className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-wider text-[#9CA3AF]">
+                  <span>App Store</span>
+                  <span className="rounded-full bg-[#7C83FF]/20 px-1.5 py-0.5 text-[9px] font-semibold text-[#A5AAFF]">
+                    Coming Soon
+                  </span>
                 </div>
                 <div className="text-sm font-semibold leading-tight">
-                  App Store
+                  Pre-Register (50% Off)
                 </div>
               </div>
             </a>
