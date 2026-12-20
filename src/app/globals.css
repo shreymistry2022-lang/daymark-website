@@ -1,20 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f6f3;
-  --surface: #ffffff;
-  --surface-elevated: #fafaf8;
-  --border-subtle: #e4e4df;
-  --accent-primary: #143d2b;
+  --background: #0d0e12;
+  --surface: #15171e;
+  --surface-elevated: #1b1e28;
+  --border-subtle: #232632;
+  --accent-primary: #7c83ff;
   --accent-emerald: #10b981;
-  --plum-bg: #23171c;
-  --plum-surface: #2e1f26;
-  --plum-border: #432e38;
-  --forest-bg: #10241b;
-  --forest-surface: #173125;
-  --forest-border: #254737;
-  --foreground: #141413;
-  --foreground-muted: #5e5e5a;
+  --foreground: #ffffff;
+  --foreground-muted: #9ca3af;
 }
 
 @theme inline {
@@ -32,12 +26,12 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
-  background-color: #f6f6f3;
-  color: #141413;
+  background-color: #0d0e12;
+  color: #ffffff;
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
 }
@@ -51,19 +45,18 @@ body {
 /* Subtle custom scrollbar for 365-day scrollable heatmap */
 .scrollbar-subtle::-webkit-scrollbar {
   height: 6px;
-  width: 6px;
 }
 
 .scrollbar-subtle::-webkit-scrollbar-track {
-  background: transparent;
+  background: #15171e;
   border-radius: 9999px;
 }
 
 .scrollbar-subtle::-webkit-scrollbar-thumb {
-  background: rgba(120, 120, 120, 0.35);
+  background: #232632;
   border-radius: 9999px;
 }
 
 .scrollbar-subtle::-webkit-scrollbar-thumb:hover {
-  background: rgba(120, 120, 120, 0.55);
+  background: #34384a;
 }

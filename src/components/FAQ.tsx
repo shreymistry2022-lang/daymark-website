@@ -31,10 +31,7 @@ export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section
-      id="faq"
-      className="border-t border-[#E4E4DF] bg-[#F6F6F3] py-20 sm:py-28"
-    >
+    <section id="faq" className="border-t border-[#232632]/70 py-20 sm:py-28">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -43,10 +40,10 @@ export function FAQ() {
           transition={{ duration: 0.45 }}
           className="text-center"
         >
-          <span className="inline-block rounded-full border border-[#E4E4DF] bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#143D2B]">
+          <span className="inline-block rounded-full border border-[#232632] bg-[#15171E] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#7C83FF]">
             FAQ
           </span>
-          <h2 className="mt-4 text-3xl font-semibold tracking-[-0.02em] text-[#141413] sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Frequently Asked Questions
           </h2>
         </motion.div>
@@ -57,7 +54,7 @@ export function FAQ() {
             return (
               <div
                 key={item.question}
-                className="overflow-hidden rounded-[22px] border border-[#E4E4DF] bg-white shadow-xs transition-colors hover:border-[#143D2B]/30"
+                className="overflow-hidden rounded-[20px] border border-[#232632] bg-[#15171E] transition-colors hover:border-[#323648]"
               >
                 <button
                   type="button"
@@ -65,17 +62,17 @@ export function FAQ() {
                   aria-expanded={isOpen}
                   className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
                 >
-                  <span className="text-base font-semibold text-[#141413]">
+                  <span className="text-base font-semibold text-white">
                     {item.question}
                   </span>
                   <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-[#5E5E5A] transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-[#143D2B]" : ""
+                    className={`h-5 w-5 shrink-0 text-[#9CA3AF] transition-transform duration-200 ${
+                      isOpen ? "rotate-180 text-[#7C83FF]" : ""
                     }`}
                   />
                 </button>
                 {isOpen && (
-                  <div className="border-t border-[#E4E4DF] px-6 pt-3 pb-5 text-sm leading-relaxed text-[#5E5E5A]">
+                  <div className="border-t border-[#232632]/60 px-6 pt-3 pb-5 text-sm leading-relaxed text-[#9CA3AF]">
                     {item.answer}
                   </div>
                 )}

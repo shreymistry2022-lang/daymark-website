@@ -88,7 +88,10 @@ export function PreRegistration() {
   )}`;
 
   return (
-    <section id="pre-register" className="py-16 sm:py-24">
+    <section
+      id="pre-register"
+      className="border-t border-[#232632]/70 py-20 sm:py-28"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -97,18 +100,18 @@ export function PreRegistration() {
           transition={{ duration: 0.45 }}
           className="mx-auto max-w-2xl text-center"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E4E4DF] bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#143D2B]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#232632] bg-[#15171E] px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#10B981]">
             <Sparkles className="h-3.5 w-3.5" />
             Early Access · 50% Off After Launch
           </span>
-          <h2 className="mt-4 text-3xl font-semibold tracking-[-0.02em] text-[#141413] sm:text-4xl">
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Pre-Register Now &amp; Get 50% Off After Launch.
           </h2>
-          <p className="mt-3 text-base text-[#5E5E5A]">
+          <p className="mt-3 text-base text-[#9CA3AF]">
             Reserve your spot before public launch. Every pre-registered user
             gets an exclusive{" "}
-            <strong className="text-[#141413]">50% off Daymark Pro</strong>{" "}
-            launch offer straight to their inbox.
+            <strong className="text-white">50% off Daymark Pro</strong> launch
+            offer straight to their inbox.
           </p>
         </motion.div>
 
@@ -119,32 +122,32 @@ export function PreRegistration() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.45 }}
-            className="rounded-[28px] border border-[#E4E4DF] bg-white p-6 shadow-xs sm:p-8 lg:col-span-6"
+            className="rounded-[24px] border border-[#232632] bg-[#15171E] p-6 sm:p-8 lg:col-span-6"
           >
-            <h3 className="text-xl font-semibold text-[#141413]">
+            <h3 className="text-xl font-bold text-white">
               Why Pre-Register Early?
             </h3>
-            <p className="mt-1.5 text-sm text-[#5E5E5A]">
+            <p className="mt-1.5 text-sm text-[#9CA3AF]">
               Join early supporters before Daymark launches on Google Play and
               the App Store:
             </p>
 
-            <div className="mt-6 space-y-3.5">
+            <div className="mt-6 space-y-4">
               {PRE_REGISTER_PERKS.map((perk) => {
                 const Icon = perk.icon;
                 return (
                   <div
                     key={perk.title}
-                    className="flex items-start gap-3.5 rounded-2xl border border-[#E4E4DF] bg-[#FAFAF8] p-4"
+                    className="flex items-start gap-3.5 rounded-2xl border border-[#232632]/80 bg-[#0D0E12] p-4"
                   >
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#143D2B]/10 text-[#143D2B]">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#7C83FF]/15 text-[#7C83FF]">
                       <Icon className="h-4 w-4" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-semibold text-[#141413]">
+                      <h4 className="text-sm font-semibold text-white">
                         {perk.title}
                       </h4>
-                      <p className="mt-1 text-xs leading-relaxed text-[#5E5E5A]">
+                      <p className="mt-1 text-xs leading-relaxed text-[#9CA3AF]">
                         {perk.description}
                       </p>
                     </div>
@@ -160,29 +163,27 @@ export function PreRegistration() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.45, delay: 0.08 }}
-            className="rounded-[28px] border border-[#E4E4DF] bg-white p-6 shadow-xs sm:p-8 lg:col-span-6"
+            className="rounded-[24px] border border-[#232632] bg-[#15171E] p-6 sm:p-8 lg:col-span-6"
           >
             {submitted ? (
               <div className="flex h-full flex-col items-center justify-center py-8 text-center">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#143D2B]/10 text-[#143D2B]">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#10B981]/15 text-[#10B981]">
                   <CheckCircle2 className="h-8 w-8" />
                 </div>
-                <h3 className="mt-4 text-2xl font-semibold text-[#141413]">
+                <h3 className="mt-4 text-2xl font-bold text-white">
                   You&apos;re Pre-Registered!
                 </h3>
-                <p className="mt-2 max-w-md text-sm leading-relaxed text-[#5E5E5A]">
+                <p className="mt-2 max-w-md text-sm leading-relaxed text-[#9CA3AF]">
                   We&apos;ve reserved your{" "}
-                  <strong className="text-[#143D2B]">
-                    50% off launch offer
-                  </strong>{" "}
-                  for <span className="font-medium text-[#141413]">{email}</span>.
+                  <strong className="text-[#10B981]">50% off launch offer</strong>{" "}
+                  for <span className="font-medium text-white">{email}</span>.
                   We&apos;ll notify you the day Daymark launches.
                 </p>
 
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <a
                     href={mailtoHref}
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#143D2B] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1B5139]"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#7C83FF] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#6B73FF]"
                   >
                     <Mail className="h-4 w-4" />
                     Confirm via Email Too
@@ -196,7 +197,7 @@ export function PreRegistration() {
                       setHabitGoal("");
                       setAgreedToNotify(true);
                     }}
-                    className="rounded-full border border-[#E4E4DF] bg-[#F6F6F3] px-5 py-2.5 text-sm font-semibold text-[#5E5E5A] hover:text-[#141413]"
+                    className="rounded-full border border-[#232632] bg-[#0D0E12] px-5 py-2.5 text-sm font-semibold text-[#9CA3AF] hover:text-white"
                   >
                     Register Another
                   </button>
@@ -205,10 +206,10 @@ export function PreRegistration() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <h3 className="text-xl font-semibold text-[#141413]">
+                  <h3 className="text-xl font-bold text-white">
                     Pre-Register for 50% Off at Launch
                   </h3>
-                  <p className="mt-1 text-xs text-[#5E5E5A]">
+                  <p className="mt-1 text-xs text-[#9CA3AF]">
                     Takes 15 seconds · Limited early-bird launch discount
                   </p>
                 </div>
@@ -216,7 +217,7 @@ export function PreRegistration() {
                 <div>
                   <label
                     htmlFor="prereg-name"
-                    className="mb-1.5 block text-xs font-semibold text-[#141413]"
+                    className="mb-1.5 block text-xs font-semibold text-white"
                   >
                     Full Name
                   </label>
@@ -227,14 +228,14 @@ export function PreRegistration() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Alex Rivera"
-                    className="w-full rounded-xl border border-[#E4E4DF] bg-[#FAFAF8] px-3.5 py-2.5 text-sm text-[#141413] placeholder-[#5E5E5A]/50 focus:border-[#143D2B] focus:outline-none"
+                    className="w-full rounded-xl border border-[#232632] bg-[#0D0E12] px-3.5 py-2.5 text-sm text-white placeholder-[#9CA3AF]/50 focus:border-[#7C83FF] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="prereg-email"
-                    className="mb-1.5 block text-xs font-semibold text-[#141413]"
+                    className="mb-1.5 block text-xs font-semibold text-white"
                   >
                     Email Address (Google Play / App Store)
                   </label>
@@ -245,22 +246,22 @@ export function PreRegistration() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@gmail.com"
-                    className="w-full rounded-xl border border-[#E4E4DF] bg-[#FAFAF8] px-3.5 py-2.5 text-sm text-[#141413] placeholder-[#5E5E5A]/50 focus:border-[#143D2B] focus:outline-none"
+                    className="w-full rounded-xl border border-[#232632] bg-[#0D0E12] px-3.5 py-2.5 text-sm text-white placeholder-[#9CA3AF]/50 focus:border-[#7C83FF] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <span className="mb-1.5 block text-xs font-semibold text-[#141413]">
+                  <span className="mb-1.5 block text-xs font-semibold text-white">
                     Preferred Platform
                   </span>
-                  <div className="grid grid-cols-2 gap-2 rounded-xl border border-[#E4E4DF] bg-[#FAFAF8] p-1">
+                  <div className="grid grid-cols-2 gap-2 rounded-xl border border-[#232632] bg-[#0D0E12] p-1">
                     <button
                       type="button"
                       onClick={() => setPlatform("android")}
                       className={`rounded-lg py-2 text-xs font-semibold transition-colors ${
                         platform === "android"
-                          ? "bg-[#143D2B] text-white"
-                          : "text-[#5E5E5A] hover:text-[#141413]"
+                          ? "bg-[#7C83FF] text-white"
+                          : "text-[#9CA3AF] hover:text-white"
                       }`}
                     >
                       Android (Google Play)
@@ -270,8 +271,8 @@ export function PreRegistration() {
                       onClick={() => setPlatform("ios")}
                       className={`rounded-lg py-2 text-xs font-semibold transition-colors ${
                         platform === "ios"
-                          ? "bg-[#143D2B] text-white"
-                          : "text-[#5E5E5A] hover:text-[#141413]"
+                          ? "bg-[#7C83FF] text-white"
+                          : "text-[#9CA3AF] hover:text-white"
                       }`}
                     >
                       iOS (App Store)
@@ -282,7 +283,7 @@ export function PreRegistration() {
                 <div>
                   <label
                     htmlFor="prereg-goal"
-                    className="mb-1.5 block text-xs font-semibold text-[#141413]"
+                    className="mb-1.5 block text-xs font-semibold text-white"
                   >
                     What habits do you plan to track? (Optional)
                   </label>
@@ -292,20 +293,20 @@ export function PreRegistration() {
                     value={habitGoal}
                     onChange={(e) => setHabitGoal(e.target.value)}
                     placeholder="Reading 20 pages, Deep work focus timer, Morning routine..."
-                    className="w-full resize-none rounded-xl border border-[#E4E4DF] bg-[#FAFAF8] px-3.5 py-2.5 text-sm text-[#141413] placeholder-[#5E5E5A]/50 focus:border-[#143D2B] focus:outline-none"
+                    className="w-full resize-none rounded-xl border border-[#232632] bg-[#0D0E12] px-3.5 py-2.5 text-sm text-white placeholder-[#9CA3AF]/50 focus:border-[#7C83FF] focus:outline-none"
                   />
                 </div>
 
-                <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#E4E4DF] bg-[#FAFAF8] p-3 text-xs leading-relaxed text-[#5E5E5A]">
+                <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#232632] bg-[#0D0E12] p-3 text-xs leading-relaxed text-[#9CA3AF]">
                   <input
                     type="checkbox"
                     checked={agreedToNotify}
                     onChange={(e) => setAgreedToNotify(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-[#143D2B]"
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-[#7C83FF]"
                   />
                   <span>
                     Notify me when Daymark launches and send my{" "}
-                    <strong className="text-[#143D2B]">
+                    <strong className="text-[#10B981]">
                       50% off Daymark Pro
                     </strong>{" "}
                     launch discount.
@@ -313,7 +314,7 @@ export function PreRegistration() {
                 </label>
 
                 {error && (
-                  <p className="rounded-xl border border-red-300 bg-red-50 px-3.5 py-2 text-xs text-red-700">
+                  <p className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2 text-xs text-red-300">
                     {error}
                   </p>
                 )}
@@ -321,7 +322,7 @@ export function PreRegistration() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex w-full items-center justify-center rounded-full bg-[#143D2B] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#1B5139] disabled:opacity-60 active:scale-[0.98]"
+                  className="inline-flex w-full items-center justify-center rounded-full bg-[#7C83FF] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#7C83FF]/25 transition-all hover:bg-[#6B73FF] disabled:opacity-60 active:scale-[0.98]"
                 >
                   {submitting
                     ? "Reserving Your Spot..."

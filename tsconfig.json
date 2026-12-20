@@ -54,9 +54,7 @@
     ".next-verify-full-demo/types/**/*.ts",
     ".next-verify-full-demo/dev/types/**/*.ts",
     ".next-verify-full-demo2/types/**/*.ts",
-    ".next-verify-full-demo2/dev/types/**/*.ts",
-    ".next-verify-interval/types/**/*.ts",
-    ".next-verify-interval/dev/types/**/*.ts"
+    ".next-verify-full-demo2/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

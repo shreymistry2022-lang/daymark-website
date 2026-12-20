@@ -12,35 +12,35 @@ export const metadata: Metadata = {
 
 export default function TermsOfServicePage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#F6F6F3] text-[#141413]">
+    <div className="flex min-h-screen flex-col bg-[#0D0E12] text-white">
       <Navbar />
       <main className="flex-1 py-16 sm:py-24">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#5E5E5A] transition-colors hover:text-[#141413]"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#9CA3AF] transition-colors hover:text-white"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Home
           </Link>
 
-          <div className="mt-6 rounded-[28px] border border-[#E4E4DF] bg-white p-7 shadow-xs sm:p-10">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#E4E4DF] bg-[#FAFAF8] px-3.5 py-1.5 text-xs font-semibold text-[#143D2B]">
+          <div className="mt-6 rounded-[24px] border border-[#232632] bg-[#15171E] p-7 sm:p-10">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#232632] bg-[#0D0E12] px-3.5 py-1.5 text-xs font-semibold text-[#7C83FF]">
               <FileText className="h-3.5 w-3.5" />
               Terms &amp; Conditions
             </div>
 
-            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-[#141413] sm:text-4xl">
+            <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Terms of Service
             </h1>
-            <p className="mt-2 text-sm text-[#5E5E5A]">
+            <p className="mt-2 text-sm text-[#9CA3AF]">
               Effective Date: December 1, 2026 · App Package:{" "}
-              <code className="font-mono text-[#141413]">
+              <code className="font-mono text-white/80">
                 com.daymark.habittracker.app
               </code>
             </p>
 
-            <div className="mt-8 space-y-7 text-sm leading-relaxed text-[#5E5E5A] [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-[#141413]">
+            <div className="mt-8 space-y-7 text-sm leading-relaxed text-[#9CA3AF]">
               <section>
                 <h2 className="text-lg font-semibold text-white">
                   1. Acceptance of Terms
