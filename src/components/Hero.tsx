@@ -46,7 +46,7 @@ export function Hero() {
   const completedCount = habits.filter((h) => h.completedToday).length;
 
   return (
-    <section className="relative overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-28">
+    <section className="relative overflow-hidden pt-8 pb-16 sm:pt-10 sm:pb-20">
       {/* Ambient Background Glow */}
       <div
         aria-hidden="true"
@@ -149,37 +149,37 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="relative flex justify-center lg:col-span-6 lg:justify-end"
         >
-          <div className="relative w-full max-w-[370px] rounded-[40px] border-[6px] border-[#232632] bg-[#0D0E12] p-4 shadow-2xl shadow-black/70">
+          <div className="relative w-full max-w-[330px] rounded-[34px] border-[5px] border-[#232632] bg-[#0D0E12] p-3 shadow-2xl shadow-black/70">
             {/* Phone Notch / Dynamic Island */}
-            <div className="mx-auto mb-4 h-5 w-24 rounded-full bg-[#15171E]" />
+            <div className="mx-auto mb-2.5 h-4 w-20 rounded-full bg-[#15171E]" />
 
             {/* App Header */}
-            <div className="mb-4 flex items-center justify-between px-1">
+            <div className="mb-2.5 flex items-center justify-between px-1">
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-wider text-[#9CA3AF]">
+                <p className="text-[10px] font-medium uppercase tracking-wider text-[#9CA3AF]">
                   Today · {completedCount}/{habits.length} done
                 </p>
-                <h2 className="text-lg font-bold text-white">Daymark</h2>
+                <h2 className="text-base font-bold text-white">Daymark</h2>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#232632] bg-[#15171E] px-2.5 py-1 text-[11px] font-medium text-[#10B981]">
+              <div className="flex items-center gap-1.5">
+                <span className="inline-flex items-center gap-1 rounded-full border border-[#232632] bg-[#15171E] px-2 py-0.5 text-[10px] font-medium text-[#10B981]">
                   <Flame className="h-3 w-3" />
                   1-Tap
                 </span>
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#7C83FF] text-white">
-                  <Plus className="h-4 w-4" />
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#7C83FF] text-white">
+                  <Plus className="h-3.5 w-3.5" />
                 </span>
               </div>
             </div>
 
             {/* View Switcher: Cards | 5 Days | Month */}
-            <div className="mb-4 grid grid-cols-3 rounded-2xl border border-[#232632] bg-[#15171E] p-1">
+            <div className="mb-2.5 grid grid-cols-3 rounded-xl border border-[#232632] bg-[#15171E] p-1">
               {(["Cards", "5 Days", "Month"] as TodayTab[]).map((tab) => (
                 <button
                   key={tab}
                   type="button"
                   onClick={() => setActiveTab(tab)}
-                  className={`rounded-xl py-1.5 text-xs font-semibold transition-all ${
+                  className={`rounded-lg py-1 text-[11px] font-semibold transition-all ${
                     activeTab === tab
                       ? "bg-[#7C83FF] text-white shadow-sm"
                       : "text-[#9CA3AF] hover:text-white"
@@ -192,24 +192,24 @@ export function Hero() {
 
             {/* Tab Views */}
             {activeTab === "Cards" && (
-              <div className="space-y-2.5">
+              <div className="space-y-2">
                 {habits.map((habit) => (
                   <div
                     key={habit.id}
-                    className="rounded-[20px] border border-[#232632] bg-[#15171E] p-3 transition-colors hover:border-[#323648]"
+                    className="rounded-2xl border border-[#232632] bg-[#15171E] p-2.5 transition-colors hover:border-[#323648]"
                   >
-                    <div className="mb-2.5 flex items-center justify-between gap-2">
+                    <div className="mb-1.5 flex items-center justify-between gap-2">
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
                           <span
                             className="h-2 w-2 shrink-0 rounded-full"
                             style={{ backgroundColor: habit.color }}
                           />
-                          <p className="truncate text-xs font-semibold text-white">
+                          <p className="truncate text-[11px] font-semibold text-white">
                             {habit.name}
                           </p>
                         </div>
-                        <p className="mt-0.5 text-[10px] text-[#9CA3AF]">
+                        <p className="text-[9px] text-[#9CA3AF]">
                           {habit.streak}d streak · {habit.schedule}
                         </p>
                       </div>
@@ -218,7 +218,7 @@ export function Hero() {
                         type="button"
                         onClick={() => toggleHabitToday(habit.id)}
                         aria-label={`Toggle ${habit.name}`}
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition-all active:scale-90"
+                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-all active:scale-90"
                         style={{
                           backgroundColor: habit.completedToday
                             ? habit.color
@@ -229,7 +229,7 @@ export function Hero() {
                         }}
                       >
                         <Check
-                          className={`h-4 w-4 ${
+                          className={`h-3.5 w-3.5 ${
                             habit.completedToday
                               ? "text-white"
                               : "text-[#9CA3AF]/40"
@@ -243,8 +243,8 @@ export function Hero() {
                         cells={habit.heatmap}
                         weeks={21}
                         color={habit.color}
-                        cellSize={11}
-                        gap={3}
+                        cellSize={8}
+                        gap={2.5}
                         fadeLeft
                       />
                     </div>
@@ -342,14 +342,14 @@ export function Hero() {
             )}
 
             {/* Bottom Focus Timer Pill inside phone */}
-            <div className="mt-3 flex items-center justify-between rounded-2xl border border-[#232632] bg-[#15171E] px-3.5 py-2.5">
+            <div className="mt-2.5 flex items-center justify-between rounded-xl border border-[#232632] bg-[#15171E] px-3 py-2">
               <div className="flex items-center gap-2">
-                <Timer className="h-4 w-4 text-[#7C83FF]" />
-                <span className="text-xs font-medium text-white">
+                <Timer className="h-3.5 w-3.5 text-[#7C83FF]" />
+                <span className="text-[11px] font-medium text-white">
                   Focus Timer Ready
                 </span>
               </div>
-              <span className="font-mono text-xs font-semibold text-[#10B981]">
+              <span className="font-mono text-[11px] font-semibold text-[#10B981]">
                 25:00
               </span>
             </div>

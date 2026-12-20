@@ -27,7 +27,7 @@ export function PhoneFrame({
     isHomeScreen || theme === "dark" ? "text-white" : "text-slate-900";
 
   return (
-    <div className="relative mx-auto w-full max-w-[390px] select-none">
+    <div className="relative mx-auto w-full max-w-[350px] select-none">
       {/* Side Hardware Buttons */}
       <div
         aria-hidden="true"
@@ -45,7 +45,7 @@ export function PhoneFrame({
       {/* Metallic Rim & Outer Chassis */}
       <div className="rounded-[52px] bg-gradient-to-b from-[#323648] via-[#1C1E28] to-[#272A38] p-[3px] shadow-[0_30px_90px_-15px_rgba(0,0,0,0.85)]">
         <div
-          className="relative flex h-[760px] w-full flex-col overflow-hidden rounded-[49px] border-[7px] border-[#090A0E]"
+          className="relative flex h-[640px] w-full flex-col overflow-hidden rounded-[46px] border-[7px] border-[#090A0E]"
           style={{ backgroundColor: bgColor }}
         >
           {/* Dynamic Island / Speaker Cutout */}
