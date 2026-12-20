@@ -1,14 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Check } from "lucide-react";
+import { Check, GripHorizontal } from "lucide-react";
 
 interface HabitBubble {
   id: string;
   label: string;
   color: string;
-  /** Desktop organic offset */
   yOffset: number;
   rotate: number;
   duration: number;
@@ -31,6 +30,8 @@ const HABIT_BUBBLES: HabitBubble[] = [
 ];
 
 export function FloatingHabitBubbles() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const draggedRef = useRef(false);
   const [checkedIds, setCheckedIds] = useState<string[]>([
     "b1",
     "b2",
@@ -38,6 +39,10 @@ export function FloatingHabitBubbles() {
   ]);
 
   const toggleBubble = (id: string) => {
+    if (draggedRef.current) {
+      draggedRef.current = false;
+      return;
+    }
     setCheckedIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
@@ -52,24 +57,46 @@ export function FloatingHabitBubbles() {
       />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7C83FF]">
-            Track Any Habit
-          </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
-            Every daily action, organized without clutter.
-          </h2>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7C83FF]">
+              Track Any Habit
+            </p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
+              Every daily action, organized without clutter.
+            </h2>
+          </div>
+
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#232632] bg-[#15171E] px-3.5 py-1.5 text-xs font-medium text-[#9CA3AF]">
+            <GripHorizontal className="h-3.5 w-3.5 text-[#7C83FF]" />
+            Drag bubbles to move · Tap to check in
+          </span>
         </div>
 
-        {/* Scattered Floating Bubbles + Right Editorial Callout */}
+        {/* Scattered Draggable Floating Bubbles + Right Editorial Callout */}
         <div className="mt-12 grid items-center gap-10 lg:grid-cols-12">
-          <div className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 lg:col-span-8 lg:justify-start">
+          <div
+            ref={containerRef}
+            className="flex min-h-[240px] flex-wrap items-center justify-center gap-3.5 rounded-[28px] border border-[#232632]/60 bg-[#15171E]/35 p-6 sm:gap-4 lg:col-span-8 lg:justify-start"
+          >
             {HABIT_BUBBLES.map((bubble) => {
               const isChecked = checkedIds.includes(bubble.id);
               return (
                 <motion.button
                   key={bubble.id}
                   type="button"
+                  drag
+                  dragConstraints={containerRef}
+                  dragElastic={0.18}
+                  dragTransition={{ bounceStiffness: 300, bounceDamping: 20 }}
+                  onDragStart={() => {
+                    draggedRef.current = true;
+                  }}
+                  onDragEnd={() => {
+                    setTimeout(() => {
+                      draggedRef.current = false;
+                    }, 80);
+                  }}
                   onClick={() => toggleBubble(bubble.id)}
                   initial={{ y: bubble.yOffset, rotate: bubble.rotate }}
                   animate={{
@@ -82,8 +109,9 @@ export function FloatingHabitBubbles() {
                     delay: bubble.delay,
                   }}
                   whileHover={{ scale: 1.06, rotate: 0 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-medium transition-colors"
+                  whileDrag={{ scale: 1.12, zIndex: 30 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="inline-flex cursor-grab touch-none items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-medium select-none transition-colors active:cursor-grabbing"
                   style={{
                     backgroundColor: isChecked
                       ? `${bubble.color}20`
@@ -110,8 +138,8 @@ export function FloatingHabitBubbles() {
           <div className="border-l border-[#232632] pl-6 lg:col-span-4">
             <p className="text-sm leading-relaxed text-[#9CA3AF]">
               Build positive routines, quit bad habits, or log quick focus
-              sessions. Tap any habit bubble to check in — no complex setup, no
-              account required.
+              sessions. Drag bubbles around or tap any habit to check in — no
+              complex setup, no account required.
             </p>
             <p className="mt-3 text-xs font-medium text-[#10B981]">
               {checkedIds.length} of {HABIT_BUBBLES.length} sample habits
