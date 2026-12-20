@@ -5,6 +5,7 @@ import { ExtraFeatures } from "@/components/ExtraFeatures";
 import { PrivacyBackup } from "@/components/PrivacyBackup";
 import { Pricing } from "@/components/Pricing";
 import { PreRegistration } from "@/components/PreRegistration";
+import { InteractiveAppDemo } from "@/components/InteractiveAppDemo";
 import { ComparisonTable } from "@/components/ComparisonTable";
 import { FAQ } from "@/components/FAQ";
 import { Footer } from "@/components/Footer";
@@ -16,6 +17,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <PreRegistration />
+        <InteractiveAppDemo />
         <CoreFeatures />
         <ExtraFeatures />
         <PrivacyBackup />

@@ -6,9 +6,9 @@ import { Menu, X, Download } from "lucide-react";
 import { DaymarkLogo } from "./DaymarkLogo";
 
 const NAV_LINKS = [
+  { label: "Live Demo", href: "/#live-demo" },
   { label: "Features", href: "/#features" },
   { label: "Pre-Register", href: "/#pre-register" },
-  { label: "Compare", href: "/#compare" },
   { label: "Pricing", href: "/#pricing" },
   { label: "FAQ", href: "/#faq" },
 ];
