@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     const fullName = body.fullName?.trim() ?? "";
     const email = body.email?.trim() ?? "";
     const platform = body.platform;
-    const deviceModel = body.deviceModel?.trim() ?? "";
+    const deviceModel = body.deviceModel?.trim() || "Pre-Registration";
     const habitGoal = body.habitGoal?.trim() ?? "";
     const agreedToRules = Boolean(body.agreedToRules);
 
@@ -30,7 +30,7 @@ export async function POST(request: Request) {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       return NextResponse.json(
-        { error: "Please enter a valid Google Play or App Store email." },
+        { error: "Please enter a valid email address." },
         { status: 400 }
       );
     }
@@ -42,18 +42,10 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!deviceModel) {
-      return NextResponse.json(
-        { error: "Please enter your phone model (e.g., Pixel 8, iPhone 15)." },
-        { status: 400 }
-      );
-    }
-
     if (!agreedToRules) {
       return NextResponse.json(
         {
-          error:
-            "You must agree to the 14-day continuous testing and genuine feedback rules.",
+          error: "Please check the box to receive your 50% off launch notification.",
         },
         { status: 400 }
       );

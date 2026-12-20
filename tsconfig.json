@@ -42,7 +42,11 @@
     ".next-verify-logo/types/**/*.ts",
     ".next-verify-logo/dev/types/**/*.ts",
     ".next-verify-beta/types/**/*.ts",
-    ".next-verify-beta/dev/types/**/*.ts"
+    ".next-verify-beta/dev/types/**/*.ts",
+    ".next-verify-top/types/**/*.ts",
+    ".next-verify-top/dev/types/**/*.ts",
+    ".next-verify-prereg/types/**/*.ts",
+    ".next-verify-prereg/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

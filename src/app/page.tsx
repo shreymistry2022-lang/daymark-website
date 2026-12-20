@@ -4,7 +4,7 @@ import { CoreFeatures } from "@/components/CoreFeatures";
 import { ExtraFeatures } from "@/components/ExtraFeatures";
 import { PrivacyBackup } from "@/components/PrivacyBackup";
 import { Pricing } from "@/components/Pricing";
-import { BetaTesterProgram } from "@/components/BetaTesterProgram";
+import { PreRegistration } from "@/components/PreRegistration";
 import { ComparisonTable } from "@/components/ComparisonTable";
 import { FAQ } from "@/components/FAQ";
 import { Footer } from "@/components/Footer";
@@ -15,7 +15,7 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <Hero />
-        <BetaTesterProgram />
+        <PreRegistration />
         <CoreFeatures />
         <ExtraFeatures />
         <PrivacyBackup />
