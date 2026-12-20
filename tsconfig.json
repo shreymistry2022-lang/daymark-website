@@ -46,7 +46,15 @@
     ".next-verify-top/types/**/*.ts",
     ".next-verify-top/dev/types/**/*.ts",
     ".next-verify-prereg/types/**/*.ts",
-    ".next-verify-prereg/dev/types/**/*.ts"
+    ".next-verify-prereg/dev/types/**/*.ts",
+    ".next-verify-soon/types/**/*.ts",
+    ".next-verify-soon/dev/types/**/*.ts",
+    ".next-verify-demo/types/**/*.ts",
+    ".next-verify-demo/dev/types/**/*.ts",
+    ".next-verify-full-demo/types/**/*.ts",
+    ".next-verify-full-demo/dev/types/**/*.ts",
+    ".next-verify-full-demo2/types/**/*.ts",
+    ".next-verify-full-demo2/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"
