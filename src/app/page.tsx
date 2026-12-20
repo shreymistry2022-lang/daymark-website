@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { FloatingHabitBubbles } from "@/components/FloatingHabitBubbles";
 import { CoreFeatures } from "@/components/CoreFeatures";
 import { ExtraFeatures } from "@/components/ExtraFeatures";
 import { PrivacyBackup } from "@/components/PrivacyBackup";
@@ -16,6 +17,7 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <Hero />
+        <FloatingHabitBubbles />
         <PreRegistration />
         <InteractiveAppDemo />
         <CoreFeatures />
